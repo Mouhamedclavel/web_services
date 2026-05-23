@@ -1,0 +1,53 @@
+application {
+  config {
+    baseName gateway
+    applicationType gateway
+    packageName com.gateway
+    authenticationType jwt
+    prodDatabaseType mysql
+    cacheProvider hazelcast
+    serviceDiscoveryType eureka
+    testFrameworks [gatling, cucumber]
+  }
+}
+
+application {
+  config {
+    baseName calendar
+    applicationType microservice
+    packageName com.calendar
+    authenticationType jwt
+    prodDatabaseType mysql
+    serverPort 8081
+    serviceDiscoveryType eureka
+  }
+  entities Date
+}
+
+application {
+  config {
+    baseName historique
+    applicationType microservice
+    packageName com.historique
+    authenticationType jwt
+    prodDatabaseType mysql
+    serverPort 8082
+    serviceDiscoveryType eureka
+  }
+  entities HistoriqueDate
+}
+
+entity Date {
+  date LocalDate required
+  dayOfWeek String required
+}
+
+entity HistoriqueDate {
+  date LocalDate required
+  dayOfWeek String required
+  searchedAt Instant required
+}
+
+dto Date, HistoriqueDate with mapstruct
+service Date, HistoriqueDate with serviceImpl
+paginate Date, HistoriqueDate with pagination

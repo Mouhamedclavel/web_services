@@ -1,0 +1,53 @@
+######################
+# OS
+######################
+.DS_Store
+Thumbs.db
+
+######################
+# IDEs
+######################
+.idea/
+*.iml
+*.iws
+*.ipr
+*.ids
+*.orig
+.vscode/*
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/extensions.json
+
+######################
+# Java / Maven
+######################
+**/target/
+**/log/
+**/.classpath
+**/.project
+**/.settings/
+
+######################
+# Node / npm
+######################
+**/node_modules/
+**/node_tmp/
+**/npm-debug.log.*
+**/.cache-loader/*
+**/.awcache/*
+**/dist/
+**/.sass-cache/
+
+######################
+# Docker / Testcontainers
+######################
+**/.testcontainers.properties
+
+######################
+# Misc
+######################
+*.swp
+*.tmp
+*.bak
+*.code-workspace
